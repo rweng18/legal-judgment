@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "source_commit": "deb06acc2639c9f91cea709da05bcb70b1b82ce1",
+  "frozen_results_commit": "55b6ed7c0ecd1ef459f8e8b3d4d569b17af92f64",
+  "mode": "cached_embeddings",
+  "evaluation": "Replication of an already evaluated test; not a new independent test or tuning.",
+  "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "software": {
+    "numpy": "2.3.4",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.7",
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.2"
+  },
+  "source_artifacts_unchanged": true,
+  "elapsed_seconds": 59.3691359000004,
+  "notebook_executed": true,
+  "validation_date": "2026-11-30",
+  "platform": "Windows, clean Python 3.13.3 virtual environment",
+  "scope": "Default cached-feature reproduction; not a full encoder re-extraction.",
+  "notebook_code_cells_executed": 16,
+  "dependency_check": "pip check passed",
+  "guard_checks": [
+    "Existing output refused without modification",
+    "Output inside source checkout refused",
+    "Re-encoding without checkpoint refused"
+  ],
+  "comparison": {
+    "development": {
+      "conditions": 126,
+      "prediction_rows": 5292,
+      "changed_predictions": [],
+      "max_metric_absolute_difference": {
+        "accuracy": 0.0,
+        "balanced_accuracy": 0.0,
+        "macro_f1": 0.0,
+        "recall_0": 0.0,
+        "recall_1": 0.0
+      },
+      "max_decision_score_absolute_difference": 0.0,
+      "max_interval_endpoint_difference": {
+        "paired_intervals.json": 0.0
+      },
+      "matches_submitted_predictions_and_metrics": true
+    },
+    "test": {
+      "conditions": 21,
+      "prediction_rows": 1050,
+      "changed_predictions": [],
+      "max_metric_absolute_difference": {
+        "accuracy": 0.0,
+        "balanced_accuracy": 0.0,
+        "macro_f1": 0.0,
+        "recall_0": 0.0,
+        "recall_1": 0.0
+      },
+      "max_decision_score_absolute_difference": 0.0,
+      "max_interval_endpoint_difference": {
+        "paired_intervals.json": 0.0,
+        "intervals.json": 0.0
+      },
+      "matches_submitted_predictions_and_metrics": true
+    }
+  },
+  "checkpoint_downloader_check": "Public pinned revision downloaded; config.json, vocab.txt, and pytorch_model.bin SHA-256 values matched the original metadata. Full extraction not rerun."
+}

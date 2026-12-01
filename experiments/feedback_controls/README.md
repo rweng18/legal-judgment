@@ -104,6 +104,23 @@ need not match. Exit code **2** means the run completed with numerical or predic
 differences; inspect `comparison.json`. Other nonzero exits identify a failed stage
 in `logs/` and `reproduction.json`. Do not tune settings to conceal discrepancies.
 
+### Verified reproduction
+
+On November 30, 2026, the default workflow passed in a newly created **Windows / Python
+3.13.3** environment installed from `requirements-reproduce.txt`. All **6,342 class
+predictions**, reported metrics, decision scores and bootstrap interval endpoints
+matched exactly across 126 development and 21 test conditions. All **16 code cells**
+executed, and source scientific artifacts remained unchanged. The isolated rerun took
+about **one minute** on the validation machine, excluding environment installation.
+The existing-output and invalid-destination guards were also checked.
+
+See [the machine-readable validation record](reproduction_validation.json), including
+the exact tested commit and dependency versions. This validates the cached-feature
+path; it is not a claim that optional full encoder extraction was rerun or that every
+operating system has been tested. The optional checkpoint downloader was separately
+checked against the public pinned revision, and all three original SHA-256 values
+matched; full encoder extraction was not repeated for this documentation update.
+
 ### C. Optional: regenerate LEGAL-BERT features too
 
 Path B refits every reported classifier condition. This additional path also
@@ -232,4 +249,4 @@ Keep the original matched comparison separate from the 278-row deduplicated fit.
 
 Known family grouping prevents the identified relatives from crossing splits. It does not establish complete deduplication or independence of every record. Removing the one approved Mann duplicate is a sensitivity check, not proof that all publication aliases are gone. Human review and bootstrap intervals also do not eliminate selection bias, label uncertainty or possible encoder pretraining overlap.
 
-The reserved test is now consumed. Next work should explain the differing validation/test findings and finalize the project presentation. New model selection or mask revisions need new held-out evaluation data; do not optimize against the saved test results.
+The reserved test is now consumed. Future work should investigate the differing validation/test findings on additional data. New model selection or mask revisions need new held-out evaluation data; do not optimize against the saved test results.
