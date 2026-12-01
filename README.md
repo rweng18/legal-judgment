@@ -1,55 +1,63 @@
-# legal-judgment
+# Team 11: Outcome Language and Appellate Classification
 
-NYU Tandon Machine Learning Final Project — 506 provisional New York slip/trip-and-fall opinions.
+NYU Machine Learning final project: a controlled investigation of New York
+private-property slip/trip-and-fall appellate opinions. We classify the **current
+published appeal** as affirmed (0) or reversed/vacated (1), not future judgments.
 
-## Current MVP checkpoint — October 25, 2026
+## Teaching team: start here
 
-The team-reviewed Partition A integration is complete: **120 selected cases, 119 assigned (86 train / 16 validation / 17 reserved test), and one companion-appeal hold**. The end-to-end notebook runs the baselines, frozen LEGAL-BERT comparison, masking checks and five-seed random-removal control. Model results are preliminary validation findings; the test period has not been evaluated.
+- **[Reproduction guide](experiments/feedback_controls/README.md)** — fresh setup, verification, independent reruns and optional encoder extraction.
+- **[Executed final notebook](experiments/feedback_controls/Team_11_Feedback_Experiments.ipynb)** — methodology, controls, results, error analysis and limitations; 16 executed code cells.
+- **[Final test metrics](experiments/feedback_controls/final/results/metrics.csv)** and **[development metrics](experiments/feedback_controls/results/metrics.csv)**.
+- **[Frozen final protocol](experiments/feedback_controls/final/inputs/protocol.json)** and **[reviewed manifest](experiments/feedback_controls/final/inputs/reviewed_manifest.jsonl)**.
 
-- [MVP results, protocol and reproduction](experiments/mvp_a/README.md)
-- [Executed notebook](experiments/mvp_a/Team_11_MVP.ipynb)
-- [MVP report PDF](reports/Team_11_MVP_IEEE/Team11_MVP_report.pdf)
-- [IEEE checkpoint report — LaTeX project](reports/Team_11_MVP_IEEE/main.tex)
+The final results are merged into `main`. The submitted experiment snapshot is
+commit `55b6ed7c0ecd1ef459f8e8b3d4d569b17af92f64`; later documentation and helpers
+do not replace those results. The PDF report and video are submitted separately.
 
-The workflow below remains the plan for later annotation rounds. Original draft statuses and the earlier provisional experiment are preserved as historical records.
+## Completed study
 
-## Current plan: everyone does A, then B, then C
+We annotated 506 candidates in batches A/B/C. Batches are **not** evaluation splits.
+The final release has **278 training (2010–2020), 42 validation (2021–2022), and
+50 test records (2023–2024)**. Original matched development fits used 279 training
+records; the final fit removes one approved duplicate. The 54 disputed B/C
+eligibility cases remain excluded. Review confirmation is recorded for Yinkui Yu,
+November 19, 2026; this is not a new blinded inter-human agreement study.
 
-All three teammates independently annotate the **same batch**, then compare before moving on. The batches are rounds, not exclusive assignments to people.
+Models: majority prediction, TF-IDF logistic regression, linear SVM, and frozen
+LEGAL-BERT with a linear classifier. Experiments include FULL/MASKED comparisons,
+five-seed matched random removal for LR and LEGAL-BERT, fixed-C checks, masking and
+chunk ablations, learning curves, and passage audits. We report accuracy, balanced
+accuracy, macro F1, confusion matrices, class counts and paired family-bootstrap intervals.
 
-| Round | Each person annotates | Then we do together |
-|---|---:|---|
-| A — start here | 169 cases | Compare all three submissions, review disagreements and audit agreement |
-| B | 169 cases | Repeat the comparison and review |
-| C | 168 cases | Repeat, then consolidate all 506 case decisions |
+All masked models reach 70% test accuracy versus the majority baseline's 68%, but
+their class recalls differ. Masked LEGAL-BERT has 74.63% balanced accuracy and 0.694
+macro F1; LR has 66.36% and 0.661. Their ranking reverses on validation. Matched
+removal supports a targeted-removal penalty for LR on test, while LEGAL-BERT's
+test contrast is uncertain. Masking can remove reasoning as well as outcome cues.
 
-At full completion, each person has covered all 506 cases: 1,518 individual annotation records, consolidated into at most 506 unique case decisions. Cases marked exclude or review stay in the records with reasons; the usable binary dataset will be smaller.
+## Quick reproduction
 
-Start with [the teammate README](annotation/README.md). Everyone downloads [batch A](annotation/downloads/batch_A.zip) first, works in their own reviewer folder, and saves their independent answers before opening other people's outputs. Continue in small chunks; do not ask an LLM to process all 169 in one response.
+After cloning and activating a Python environment following the guide:
 
-## Next steps
+```text
+python -m pip install -r experiments/feedback_controls/requirements-reproduce.txt
+python -X utf8 experiments/feedback_controls/reproduce.py --output ../team11-reproduction
+```
 
-1. Agree on the starting codebook using the calibration questions. Existing calibration work can be reused within its actual batch where the rules still apply; record prior exposure to shared answers.
-2. Everyone completes A independently, including eligibility, outcome, facts, issues and evidence. Validate and freeze the three original submissions.
-3. Compare A, resolve disagreements with source evidence, and audit a random sample of unanimous inclusions **and exclusions**. Three LLM runs can share mistakes; agreement is not human gold.
-4. Record actual decisions and any rule changes, then repeat for B and C. Recheck earlier affected cases if rules change. Avoid tuning rules using held-out evaluation cases.
+The runner rebuilds preprocessing and classifier experiments using included frozen
+embeddings, recomputes uncertainty, executes the notebook, and compares predictions
+with the submission. It uses a **new sibling directory**, preserving this checkout's
+scientific artifacts. No CourtListener token, GPU or model download is required.
+Replaying the fixed test protocol is reproduction, not a new independent evaluation
+or permission to tune on that test set.
 
-The previous one-person-per-batch assignment and five-case ring-review plan are superseded. The five-case pilot packets remain optional practice inputs, not an extra required stage.
+## Historical work
 
-## Smaller MVP if time is tight
+Earlier provisional and MVP materials remain for provenance. Their pending-review
+notes describe earlier checkpoints, not the final release.
 
-A reviewed **batch A (169 candidate cases, approximately 170)** can be the MVP starting pool. This does not promise 169 eligible examples: report the actual retained count, exclusions, unresolved cases and class counts after review. Do not relax eligibility to hit a target size.
-
-Compare TF-IDF + logistic regression, TF-IDF + linear SVM, and frozen LEGAL-BERT features + a linear classifier on the same reviewed cases and splits when feasible. Report **accuracy, balanced accuracy, macro F1, a confusion matrix and class counts**, plus split sizes and text-length/truncation statistics. Inspect class counts after filtering before choosing an evaluation design; a small test set may only support exploratory conclusions. A/B/C are not train/validation/test splits. The detailed README explains the smaller-MVP checks.
-
-We can discuss progress and open questions on Monday and agree on a manageable pace. No Friday work, exact-hour deadlines or requirement to finish A before Monday is implied.
-
-## Downloads and references
-
-- [Batch A — 169 cases](annotation/downloads/batch_A.zip)
-- [Batch B — 169 cases](annotation/downloads/batch_B.zip)
-- [Batch C — 168 cases](annotation/downloads/batch_C.zip)
-- [Codebook](annotation/docs/CODEBOOK.md) · [Deliverables and commands](annotation/docs/DELIVERABLES.md) · [Flexible timeline](annotation/docs/TIMELINE.md)
-- [Earlier calibration comparison](https://github.com/rweng18/legal-judgment/blob/annotations/yinkui-calibration/annotation/submissions/yinkui/comparison/REPORT.md) — read only after saving your independent calibration answers; the historical two-person report is not batch-A completion.
-
-Annotation workflow updated October 18, 2026; current MVP summary added October 25. The substantive codebook and original draft files are unchanged. See the current MVP above for team review acceptance and completed classifier results.
+- [Batch A MVP](experiments/mvp_a/README.md)
+- [Annotation workflow and codebook](annotation/README.md)
+- [Batch A candidates](annotation/downloads/batch_A.zip), [B](annotation/downloads/batch_B.zip), [C](annotation/downloads/batch_C.zip)
+- [Earlier repository overview](https://github.com/rweng18/legal-judgment/blob/55b6ed7c0ecd1ef459f8e8b3d4d569b17af92f64/README.md)
